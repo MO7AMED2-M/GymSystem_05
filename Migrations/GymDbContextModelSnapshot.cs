@@ -92,7 +92,7 @@ namespace GymSystem_01.Migrations
                         {
                             t.HasCheckConstraint("CHK_GymUser_Email", "Email LIKE '_%@_%._%'");
 
-                            t.HasCheckConstraint("CHK_GymUser_Phone", "LEN(Phone) = 11 AND (Phone Like '010' or Phone Like '011' or Phone Like '012' or Phone Like '015') ");
+                            t.HasCheckConstraint("CHK_GymUser_Phone", "LEN(Phone) = 11 AND Phone NOT LIKE '%[^0-9]%' AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')");
                         });
                 });
 
@@ -287,7 +287,7 @@ namespace GymSystem_01.Migrations
                             t.HasCheckConstraint("CHK_GymUser_Email", "Email LIKE '_%@_%._%'")
                                 .HasName("CHK_GymUser_Email1");
 
-                            t.HasCheckConstraint("CHK_GymUser_Phone", "LEN(Phone) = 11 AND (Phone Like '010' or Phone Like '011' or Phone Like '012' or Phone Like '015') ")
+                            t.HasCheckConstraint("CHK_GymUser_Phone", "LEN(Phone) = 11 AND Phone NOT LIKE '%[^0-9]%' AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')")
                                 .HasName("CHK_GymUser_Phone1");
                         });
                 });
