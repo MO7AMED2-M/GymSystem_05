@@ -1,4 +1,5 @@
 using GymSystem_01.Context;
+using GymSystem_01.Profiles;
 using GymSystem_01.Repositories.Classes;
 using GymSystem_01.Repositories.Interfaces;
 using GymSystem_01.Services.Classes;
@@ -17,9 +18,15 @@ builder.Services.AddDbContext<GymDbContext>(options =>
 builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
 
 builder.Services.AddScoped<IPlanService, PlanService>();
 builder.Services.AddScoped<IMemberService, MemberService>();
+builder.Services.AddScoped<ITrainerService, TrainerService>();
+builder.Services.AddAutoMapper(o =>
+{
+    o.AddProfile(new MappingProfile());
+});
 
 var app = builder.Build();
 
